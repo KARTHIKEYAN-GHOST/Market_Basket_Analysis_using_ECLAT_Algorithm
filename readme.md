@@ -1,69 +1,58 @@
-# Market Basket Analysis using ECLAT Algorithm
+# Market Basket Analysis using the ECLAT Algorithm
 
-    This project implements Market Basket Analysis using the ECLAT (Equivalence Class Transformation) algorithm to discover frequent itemsets from transactional data.
-
-    The implementation uses the pyECLAT library on the Market Basket Optimisation dataset to identify items that are frequently purchased together.
-
-## Problem Statement
-
-    Retailers want to understand customer purchasing patterns to:
-
-    Optimize product placement
-
-    Design bundle offers
-
-    Improve cross-selling strategies
-
-    Market Basket Analysis helps uncover these patterns by finding frequent item combinations.
+This project uses the `pyECLAT` package to mine frequent itemsets from a retail transaction dataset. ECLAT represents item occurrences using transaction-index sets and evaluates itemset support.
 
 ## Dataset
 
-    File: Market_Basket_Optimisation.csv
+The repository includes `Market_Basket_Optimisation.csv`. The script reads it without a header (`header=None`) and passes the resulting DataFrame to `ECLAT`.
 
-    Format: Each row represents a transaction
+## Workflow
 
-    Columns: Items purchased in a single transaction
+1. Load the transaction CSV with pandas.
+2. Create an `ECLAT` instance with verbose output enabled.
+3. Print the unique items detected by the library.
+4. Call `fit` with:
+   - `min_support=0.02`
+   - `min_combination=1`
+   - `max_combination=3`
+   - `separator=', '`
+5. Print the returned transaction-index information and support values.
 
-    Missing items are represented as empty cells
+## Technology
 
-## Tech Stack
+- Python
+- pandas
+- NumPy
+- Matplotlib (imported in the script but not used in the current workflow)
+- pyECLAT
 
-    Python
+## Run locally
 
-    pandas
+```bash
+git clone https://github.com/KARTHIKEYAN-GHOST/Market_Basket_Analysis_using_ECLAT_Algorithm.git
+cd Market_Basket_Analysis_using_ECLAT_Algorithm
 
-    NumPy
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install pandas numpy matplotlib pyECLAT
+```
 
-    pyECLAT
+The script currently reads `/content/Market_Basket_Optimisation.csv`, a Google Colab path. For local execution, change it to:
 
-    Matplotlib (imported, not heavily used)
+```python
+df = pd.read_csv("Market_Basket_Optimisation.csv", header=None)
+```
 
-## Algorithm Used: ECLAT
+Then run:
 
-    ECLAT is a frequent itemset mining algorithm that:
+```bash
+python eclat_implementation.py
+```
 
-    Uses a vertical data layout
+## Output
 
-    Works with transaction ID sets
+The library prints frequent combinations and their support values, along with the transaction indexes associated with itemsets.
 
-    Is efficient for large transactional datasets
+## Notes
 
-### Why ECLAT?
-
-    Faster than Apriori in many cases
-
-    Avoids repeated database scans
-
-    Simple support-based pruning
-
-## Project Workflow
-
-    Load transactional dataset
-
-    Initialize ECLAT instance
-
-    Inspect unique items
-
-    Apply ECLAT with support thresholds
-
-    Extract frequent itemsets and supports
+The minimum support and maximum combination size are fixed in the script. Tune them for the dataset and analysis goal. Frequent itemsets show co-occurrence; they do not establish that one product purchase causes another.
